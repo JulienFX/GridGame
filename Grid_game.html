@@ -1,0 +1,451 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#004170;--red:#DA291C;--gold:#FCB514}
+body{font-family:'DM Sans',sans-serif;background:transparent}
+.screen{padding:1.2rem 1rem 1.8rem;max-width:700px;margin:auto}
+.hidden{display:none!important}
+
+.brand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:1.2rem}
+.brand img{width:52px;height:52px;object-fit:contain}
+.brand-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--navy);letter-spacing:1px;line-height:1}
+.brand-sub{font-size:11px;color:var(--color-text-secondary);letter-spacing:.5px;text-transform:uppercase}
+
+.section-block{border:2px solid var(--navy);border-radius:10px;margin-bottom:1.2rem;overflow:hidden}
+.section-block.nat-block{border-color:var(--red)}
+.section-header{display:flex;align-items:center;gap:8px;padding:8px 14px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px}
+.section-block .section-header{background:var(--navy);color:#fff}
+.section-block.nat-block .section-header{background:var(--red);color:#fff}
+.section-body{padding:10px 12px}
+
+/* ITEM CARDS */
+.col-item{
+  display:flex;gap:0;align-items:stretch;
+  margin-bottom:7px;
+  border:1.5px solid #B5C8D8;
+  border-radius:8px;
+  background:var(--color-background-primary);
+  overflow:hidden;
+  transition:border-color .15s;
+}
+.col-item:focus-within{border-color:var(--navy)}
+
+.col-item-num{
+  width:32px;flex-shrink:0;
+  background:var(--navy);
+  color:#fff;
+  font-family:'Bebas Neue',sans-serif;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.col-item input{
+  flex:1;font-size:13px;padding:8px 10px;
+  border:none;outline:none;
+  background:transparent;
+  color:var(--color-text-primary);
+  min-width:0;
+}
+
+.row-item{
+  display:flex;gap:0;align-items:stretch;
+  margin-bottom:7px;
+  border:1.5px solid #DFBBBB;
+  border-radius:8px;
+  background:var(--color-background-primary);
+  overflow:hidden;
+  transition:border-color .15s;
+}
+.row-item:focus-within{border-color:var(--red)}
+
+.row-item-num{
+  width:32px;flex-shrink:0;
+  background:var(--red);
+  color:#fff;
+  font-family:'Bebas Neue',sans-serif;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.row-inputs{display:flex;align-items:center;flex:1;min-width:0}
+.row-inputs input{
+  flex:1;font-size:13px;padding:8px 10px;
+  border:none;outline:none;
+  background:transparent;
+  color:var(--color-text-primary);
+  min-width:0;
+}
+.row-inputs input:first-child{border-right:1px solid #DFBBBB}
+.nat-sep{
+  font-size:11px;color:var(--color-text-secondary);
+  white-space:nowrap;flex-shrink:0;
+  padding:0 6px;
+  display:flex;align-items:center;
+  border-right:1px solid #DFBBBB;
+  background:var(--color-background-secondary);
+}
+
+.btn-del{
+  flex-shrink:0;width:36px;
+  background:#DA291C;color:#fff;
+  border:none;border-left:none;
+  font-size:15px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:.15s;
+}
+.btn-del:hover{background:#a01e14}
+
+.btn-add{
+  background:transparent;
+  border:1.5px dashed var(--color-border-secondary);
+  border-radius:8px;padding:7px 12px;font-size:12px;
+  color:var(--color-text-secondary);cursor:pointer;width:100%;margin-top:4px;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s
+}
+.section-block .btn-add:hover{border-color:var(--navy);color:var(--navy)}
+.section-block.nat-block .btn-add:hover{border-color:var(--red);color:var(--red)}
+
+.points-legend{display:flex;gap:6px;font-size:11px;margin-bottom:8px;flex-wrap:wrap}
+.pl-item{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-weight:500;border:1px solid transparent}
+.pl-1{background:#FAEEDA;color:#633806;border-color:#FAC775}
+.pl-2{background:#EAF3DE;color:#27500A;border-color:#C0DD97}
+.pl-0{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
+
+.max-pts-banner{display:flex;align-items:center;justify-content:space-between;background:var(--color-background-secondary);border:2px solid var(--gold);border-radius:10px;padding:10px 16px;margin-bottom:1rem}
+.max-pts-banner .lbl{font-size:12px;color:var(--color-text-secondary);margin-bottom:2px}
+.max-pts-banner .sub{font-size:11px;color:var(--color-text-secondary)}
+.max-pts-banner .val{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--navy)}
+
+.timer-block{border:2px solid var(--color-border-secondary);border-radius:10px;overflow:hidden;margin-bottom:1rem}
+.timer-block .section-header{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.timer-block .section-body{padding:10px 14px}
+.timer-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer-row label{font-size:13px;color:var(--color-text-secondary)}
+.timer-row input[type=number]{width:62px;padding:5px 8px;font-size:13px;border:1px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+
+.btn-launch{background:var(--navy);color:#fff;border:none;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:1.5px;padding:13px 0;border-radius:8px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn-launch:hover{background:var(--red)}
+
+/* GAME */
+.timer-bar{display:flex;align-items:center;gap:8px;margin-bottom:.8rem}
+.timer-display{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--navy);min-width:70px;text-align:center}
+.timer-display.urgent{color:var(--red)}
+.timer-track{flex:1;height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.timer-fill{height:100%;background:var(--navy);border-radius:3px;transition:width .9s linear}
+.timer-fill.urgent{background:var(--red)}
+.max-game-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);margin-bottom:.6rem;justify-content:flex-end}
+.max-game-bar strong{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--navy)}
+.tbl-wrap{overflow-x:auto;margin-bottom:.5rem}
+table{border-collapse:collapse;table-layout:auto;min-width:100%}
+th,td{border:0.5px solid var(--color-border-secondary);text-align:center;vertical-align:middle}
+th.corner{background:var(--navy);min-width:80px;padding:6px}
+th.corner img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto}
+th.col-h{background:var(--navy);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:11px;padding:8px 5px;line-height:1.3;min-width:100px;word-break:break-word}
+th.row-h{background:var(--red);color:#fff;font-size:11px;font-weight:500;padding:6px 5px;line-height:1.4;min-width:100px;white-space:pre-line}
+td.cell{height:60px;padding:3px;transition:background .25s}
+td.cell.selected{outline:2px solid var(--gold);outline-offset:-2px}
+td.cell.p0{background:#FCEBEB}
+td.cell.p1{background:#FAEEDA}
+td.cell.p2{background:#EAF3DE}
+td.cell input{width:100%;height:100%;border:none;background:transparent;text-align:center;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--color-text-primary);outline:none;padding:4px;border-radius:4px;transition:.12s;cursor:text}
+td.cell input:focus{background:var(--color-background-primary);box-shadow:0 0 0 2px var(--gold)}
+td.cell.correction-mode{cursor:pointer}
+td.cell.correction-mode input{pointer-events:none;cursor:pointer}
+td.cell.p0 input{color:#A32D2D;font-weight:500}
+td.cell.p1 input{color:#633806;font-weight:500}
+td.cell.p2 input{color:#27500A;font-weight:500}
+.score-row{display:flex;justify-content:center;gap:10px;margin:.6rem 0;flex-wrap:wrap}
+.score-box{text-align:center;padding:6px 12px;border-radius:8px;background:var(--color-background-secondary);min-width:72px}
+.score-n{font-family:'Bebas Neue',sans-serif;font-size:1.5rem}
+.score-n.navy{color:var(--navy)}.score-n.green{color:#27500A}.score-n.amber{color:#633806}.score-n.red{color:#A32D2D}
+.score-lbl{font-size:10px;color:var(--color-text-secondary)}
+.score-box.highlight{border:1.5px solid var(--gold)}
+.correction-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--color-background-secondary);border-radius:8px;margin-top:.5rem;flex-wrap:wrap}
+.correction-bar span{font-size:11px;color:var(--color-text-secondary)}
+.pt-btn{border:0.5px solid var(--color-border-secondary);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer;background:transparent;transition:.12s;display:flex;align-items:center;gap:4px}
+.pt-btn.p0{color:#A32D2D;border-color:#F09595}.pt-btn.p0:hover{background:#FCEBEB}
+.pt-btn.p1{color:#633806;border-color:#FAC775}.pt-btn.p1:hover{background:#FAEEDA}
+.pt-btn.p2{color:#27500A;border-color:#C0DD97}.pt-btn.p2:hover{background:#EAF3DE}
+.pt-btn:disabled{opacity:.35;cursor:default}
+.btn-row{display:flex;gap:8px;margin-top:.8rem;flex-wrap:wrap}
+.btn-primary{background:var(--navy);color:#fff;border:none;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.8px;padding:10px 16px;border-radius:7px;cursor:pointer;flex:1;min-width:120px;transition:.15s}
+.btn-primary:hover{background:var(--red)}
+.btn-primary:disabled{opacity:.4;cursor:default;background:var(--navy)}
+.btn-secondary{background:transparent;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);font-size:13px;padding:10px 14px;border-radius:7px;cursor:pointer;flex:1;min-width:100px;transition:.15s}
+.btn-secondary:hover{border-color:var(--red);color:var(--red)}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden">Jeu de grille PSG</h2>
+
+<div id="screen-editor" class="screen">
+  <div class="brand">
+    <img src="https://upload.wikimedia.org/wikipedia/fr/8/86/Paris_Saint-Germain_Logo.svg" alt="Logo PSG">
+    <div>
+      <div class="brand-title">La grille PSG</div>
+      <div class="brand-sub">Créer ma grille</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-header">
+      <i class="ti ti-layout-columns" aria-hidden="true" style="font-size:16px"></i>
+      Colonnes — Critères / Actions
+    </div>
+    <div class="section-body">
+      <div id="cols-list"></div>
+      <button class="btn-add" id="btn-add-col">+ Ajouter un critère</button>
+    </div>
+  </div>
+
+  <div class="section-block nat-block">
+    <div class="section-header">
+      <i class="ti ti-layout-rows" aria-hidden="true" style="font-size:16px"></i>
+      Lignes — Nationalités
+    </div>
+    <div class="section-body">
+      <div class="points-legend">
+        <div class="pl-item pl-1">Nat. 1 = 1 pt</div>
+        <div class="pl-item pl-2">Nat. 2 = 2 pts (bonus)</div>
+        <div class="pl-item pl-0">Aucune = 0 pt</div>
+      </div>
+      <div id="rows-list"></div>
+      <button class="btn-add" id="btn-add-row">+ Ajouter une ligne</button>
+    </div>
+  </div>
+
+  <div id="max-pts-banner" class="max-pts-banner hidden">
+    <div>
+      <div class="lbl">🏆 Score maximum atteignable</div>
+      <div class="sub" id="max-pts-detail"></div>
+    </div>
+    <div class="val" id="max-pts-val">—</div>
+  </div>
+
+  <div class="timer-block">
+    <div class="section-header">
+      <i class="ti ti-clock" aria-hidden="true" style="font-size:16px"></i>
+      Timer
+    </div>
+    <div class="section-body">
+      <div class="timer-row">
+        <label>Durée</label>
+        <input type="number" id="timer-input" min="1" max="60" value="3">
+        <span style="font-size:13px;color:var(--color-text-secondary)">min</span>
+        <label style="margin-left:10px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--color-text-secondary)">
+          <input type="checkbox" id="timer-on" checked> Activer
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-launch" id="btn-launch">LANCER LA PARTIE ▶</button>
+</div>
+
+<div id="screen-game" class="screen hidden">
+  <div class="brand">
+    <img src="https://upload.wikimedia.org/wikipedia/fr/8/86/Paris_Saint-Germain_Logo.svg" alt="Logo PSG">
+    <div><div class="brand-title">La grille PSG</div></div>
+  </div>
+  <div id="timer-bar" class="timer-bar">
+    <i class="ti ti-clock" aria-hidden="true" style="font-size:17px;color:#888"></i>
+    <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    <div class="timer-display" id="timer-display">3:00</div>
+  </div>
+  <div class="max-game-bar">Max : <strong id="max-game-display">—</strong> pts</div>
+  <div class="tbl-wrap"><table id="game-table"></table></div>
+  <div class="score-row hidden" id="score-row">
+    <div class="score-box highlight"><div class="score-n navy" id="sc-total">0</div><div class="score-lbl" id="sc-total-lbl">pts / —</div></div>
+    <div class="score-box"><div class="score-n green" id="sc-p2">0</div><div class="score-lbl">×2 pts</div></div>
+    <div class="score-box"><div class="score-n amber" id="sc-p1">0</div><div class="score-lbl">×1 pt</div></div>
+    <div class="score-box"><div class="score-n red" id="sc-p0">0</div><div class="score-lbl">×0 pt</div></div>
+  </div>
+  <div class="correction-bar hidden" id="correction-bar">
+    <span>Clique une case puis :</span>
+    <button class="pt-btn p0" id="btn-p0" disabled>✕ 0 pt</button>
+    <button class="pt-btn p1" id="btn-p1" disabled>◎ 1 pt</button>
+    <button class="pt-btn p2" id="btn-p2" disabled>★ 2 pts</button>
+    <span id="correction-hint" style="font-style:italic;margin-left:4px;color:var(--color-text-secondary)"></span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-primary" id="btn-submit">SOUMETTRE</button>
+    <button class="btn-secondary" id="btn-back">Modifier la grille</button>
+    <button class="btn-secondary hidden" id="btn-restart">Recommencer</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const FLAGS={'france':'🇫🇷','brésil':'🇧🇷','brasil':'🇧🇷','argentine':'🇦🇷','portugal':'🇵🇹','espagne':'🇪🇸','sénégal':'🇸🇳','senegal':'🇸🇳','italie':'🇮🇹','allemagne':'🇩🇪','côte d\'ivoire':'🇨🇮','maroc':'🇲🇦','pays-bas':'🇳🇱','uruguay':'🇺🇾','cameroun':'🇨🇲','belgique':'🇧🇪','angleterre':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','guinée':'🇬🇳','tunisie':'🇹🇳','algérie':'🇩🇿','mali':'🇲🇱','colombie':'🇨🇴','mexique':'🇲🇽','japon':'🇯🇵','corée':'🇰🇷','usa':'🇺🇸'};
+function getFlag(s){if(!s)return '';const k=Object.keys(FLAGS).find(k=>s.toLowerCase().includes(k));return k?(FLAGS[k]+' '):''}
+
+const DEFAULT_COLS=['Joueur +100 buts','But en LDC','Joueur droitier'];
+const DEFAULT_ROWS=[['France','Espagne'],['Brésil',''],['Argentine','Portugal']];
+let currentMax=0;
+
+function computeMax(){
+  const rows=getRowValues(),cols=getColValues();
+  if(!rows.length||!cols.length)return 0;
+  return rows.map(r=>r.n2?2:1).reduce((a,v)=>a+v,0)*cols.length;
+}
+function updateMaxBanner(){
+  const rows=getRowValues(),cols=getColValues(),banner=$('max-pts-banner');
+  if(!rows.length||!cols.length){banner.classList.add('hidden');return;}
+  const max=computeMax();currentMax=max;
+  $('max-pts-val').textContent=max+' pts';
+  $('max-pts-detail').textContent='('+rows.map(r=>r.n2?'2':'1').join('+')+') × '+cols.length+' critère'+(cols.length>1?'s':'');
+  banner.classList.remove('hidden');
+}
+
+function getIndex(container,el){return Array.from(container.children).indexOf(el)+1;}
+
+function makeDel(container,el){
+  const btn=document.createElement('button');
+  btn.className='btn-del';btn.textContent='✕';btn.title='Supprimer';
+  btn.onclick=()=>{if(container.children.length>1){el.remove();updateMaxBanner();}};
+  return btn;
+}
+
+function addColItem(v){
+  const c=$('cols-list');
+  const d=document.createElement('div');d.className='col-item';
+  const num=document.createElement('div');num.className='col-item-num';
+  num.textContent=c.children.length+1;
+  const inp=document.createElement('input');inp.type='text';inp.value=v||'';inp.placeholder='Ex: Joueur droitier';
+  inp.addEventListener('input',updateMaxBanner);
+  d.appendChild(num);d.appendChild(inp);d.appendChild(makeDel(c,d));
+  c.appendChild(d);updateMaxBanner();
+}
+
+function addRowItem(v1,v2){
+  const c=$('rows-list');
+  const d=document.createElement('div');d.className='row-item';
+  const num=document.createElement('div');num.className='row-item-num';
+  num.textContent=c.children.length+1;
+  const wrap=document.createElement('div');wrap.className='row-inputs';
+  const i1=document.createElement('input');i1.type='text';i1.value=v1||'';i1.placeholder='Nationalité 1 (1 pt)';
+  const sep=document.createElement('span');sep.className='nat-sep';sep.textContent='+ opt.';
+  const i2=document.createElement('input');i2.type='text';i2.value=v2||'';i2.placeholder='Nat. 2 (2 pts)';
+  [i1,i2].forEach(inp=>inp.addEventListener('input',updateMaxBanner));
+  wrap.appendChild(i1);wrap.appendChild(sep);wrap.appendChild(i2);
+  d.appendChild(num);d.appendChild(wrap);d.appendChild(makeDel(c,d));
+  c.appendChild(d);updateMaxBanner();
+}
+
+DEFAULT_COLS.forEach(v=>addColItem(v));
+DEFAULT_ROWS.forEach(r=>addRowItem(r[0],r[1]));
+$('btn-add-col').onclick=()=>addColItem('');
+$('btn-add-row').onclick=()=>addRowItem('','');
+
+function getColValues(){return Array.from($('cols-list').querySelectorAll('.col-item input')).map(i=>i.value.trim()).filter(Boolean);}
+function getRowValues(){
+  return Array.from($('rows-list').querySelectorAll('.row-item')).map(d=>{
+    const ins=d.querySelectorAll('input');return{n1:ins[0].value.trim(),n2:ins[1].value.trim()};
+  }).filter(r=>r.n1);
+}
+
+let timerInterval=null,timerSecs=0,timerTotal=0,submitted=false,selectedKey=null;
+const cellPoints={};
+const PSG_LOGO='https://upload.wikimedia.org/wikipedia/fr/8/86/Paris_Saint-Germain_Logo.svg';
+
+$('btn-launch').onclick=()=>{
+  const cols=getColValues(),rows=getRowValues();
+  if(!cols.length||!rows.length){alert('Ajoute au moins un critère et une nationalité.');return;}
+  currentMax=computeMax();buildGame(cols,rows);
+  $('screen-editor').classList.add('hidden');$('screen-game').classList.remove('hidden');
+  submitted=false;selectedKey=null;
+  $('btn-submit').disabled=false;$('score-row').classList.add('hidden');$('correction-bar').classList.add('hidden');
+  $('btn-restart').classList.add('hidden');$('btn-back').classList.remove('hidden');
+  $('max-game-display').textContent=currentMax;$('sc-total-lbl').textContent='pts / '+currentMax;
+  setPointBtns(false);startTimer();
+};
+
+function buildGame(cols,rows){
+  const tbl=$('game-table');tbl.innerHTML='';
+  for(const k in cellPoints)delete cellPoints[k];
+  const htr=document.createElement('tr');
+  const corner=document.createElement('th');corner.className='corner';
+  const logo=document.createElement('img');logo.src=PSG_LOGO;logo.alt='PSG';
+  logo.style.cssText='width:34px;height:34px;object-fit:contain;display:block;margin:0 auto';
+  corner.appendChild(logo);htr.appendChild(corner);
+  cols.forEach(c=>{const th=document.createElement('th');th.className='col-h';th.textContent=c;htr.appendChild(th);});
+  tbl.appendChild(htr);
+  rows.forEach((r,ri)=>{
+    const tr=document.createElement('tr');
+    const rth=document.createElement('th');rth.className='row-h';
+    let label=getFlag(r.n1)+r.n1;
+    if(r.n2)label+='\n'+getFlag(r.n2)+r.n2+' (×2)';
+    rth.textContent=label;tr.appendChild(rth);
+    cols.forEach((_,ci)=>{
+      const k=`r${ri}_c${ci}`;cellPoints[k]=-1;
+      const td=document.createElement('td');td.className='cell';td.dataset.key=k;
+      const inp=document.createElement('input');inp.type='text';inp.placeholder='Joueur ?';
+      td.appendChild(inp);tr.appendChild(td);
+    });
+    tbl.appendChild(tr);
+  });
+}
+
+function setCorrectionMode(on){
+  document.querySelectorAll('#game-table td.cell').forEach(td=>{
+    td.classList.toggle('correction-mode',on);
+    td.onclick=on?function(){selectCell(this.dataset.key);}:null;
+  });
+}
+function startTimer(){
+  clearInterval(timerInterval);
+  const on=$('timer-on').checked,mins=parseInt($('timer-input').value)||3;
+  timerSecs=mins*60;timerTotal=timerSecs;
+  $('timer-bar').style.display=on?'flex':'none';
+  updateTimerDisplay();
+  if(!on)return;
+  timerInterval=setInterval(()=>{timerSecs--;updateTimerDisplay();if(timerSecs<=0){clearInterval(timerInterval);doSubmit();}},1000);
+}
+function updateTimerDisplay(){
+  const m=Math.floor(timerSecs/60),s=timerSecs%60,d=$('timer-display');
+  d.textContent=m+':'+(s<10?'0':'')+s;
+  const u=timerSecs<=30;d.classList.toggle('urgent',u);
+  $('timer-fill').style.width=Math.round((timerSecs/timerTotal)*100)+'%';
+  $('timer-fill').classList.toggle('urgent',u);
+}
+function doSubmit(){
+  if(submitted)return;submitted=true;clearInterval(timerInterval);
+  $('btn-submit').disabled=true;$('btn-back').classList.add('hidden');$('btn-restart').classList.remove('hidden');
+  document.querySelectorAll('#game-table td.cell input').forEach(i=>i.disabled=true);
+  setCorrectionMode(true);$('score-row').classList.remove('hidden');$('correction-bar').classList.remove('hidden');
+  refreshScores();
+}
+$('btn-submit').onclick=doSubmit;
+$('btn-back').onclick=()=>{clearInterval(timerInterval);setCorrectionMode(false);$('screen-game').classList.add('hidden');$('screen-editor').classList.remove('hidden');};
+$('btn-restart').onclick=()=>{
+  const cols=getColValues(),rows=getRowValues();currentMax=computeMax();
+  buildGame(cols,rows);submitted=false;selectedKey=null;
+  $('btn-submit').disabled=false;$('score-row').classList.add('hidden');$('correction-bar').classList.add('hidden');
+  $('btn-restart').classList.add('hidden');$('btn-back').classList.remove('hidden');
+  $('max-game-display').textContent=currentMax;$('sc-total-lbl').textContent='pts / '+currentMax;
+  setPointBtns(false);startTimer();
+};
+function setPointBtns(e){['btn-p0','btn-p1','btn-p2'].forEach(id=>$(id).disabled=!e);}
+function selectCell(k){
+  if(selectedKey===k){document.querySelector(`td[data-key="${selectedKey}"]`).classList.remove('selected');selectedKey=null;$('correction-hint').textContent='';setPointBtns(false);return;}
+  if(selectedKey){const p=document.querySelector(`td[data-key="${selectedKey}"]`);if(p)p.classList.remove('selected');}
+  selectedKey=k;
+  const td=document.querySelector(`td[data-key="${k}"]`);td.classList.add('selected');
+  const inp=td.querySelector('input'),name=inp&&inp.value.trim()?'"'+inp.value.trim()+'"':null;
+  $('correction-hint').textContent=name?name+' sélectionné':'Case vide';setPointBtns(true);
+}
+function assignPoints(pts){
+  if(selectedKey===null)return;
+  const td=document.querySelector(`td[data-key="${selectedKey}"]`);if(!td)return;
+  td.classList.remove('p0','p1','p2','selected');td.classList.add('p'+pts);
+  cellPoints[selectedKey]=pts;selectedKey=null;$('correction-hint').textContent='';setPointBtns(false);
+  refreshScores();
+}
+function refreshScores(){
+  const vals=Object.values(cellPoints).filter(v=>v>=0);
+  $('sc-p2').textContent=vals.filter(v=>v===2).length;
+  $('sc-p1').textContent=vals.filter(v=>v===1).length;
+  $('sc-p0').textContent=vals.filter(v=>v===0).length;
+  $('sc-total').textContent=vals.reduce((a,v)=>a+v,0);
+  $('sc-total-lbl').textContent='pts / '+currentMax;
+}
+$('btn-p0').onclick=()=>assignPoints(0);$('btn-p1').onclick=()=>assignPoints(1);$('btn-p2').onclick=()=>assignPoints(2);
+</script>
